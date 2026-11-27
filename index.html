@@ -88,7 +88,7 @@ nav .links a:hover{color:var(--ink);background:var(--card)}
 .price small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--mute);margin-left:6px}
 .info p.d{color:var(--mute);max-width:52ch}
 .sizes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
-.size{min-width:64px;min-height:48px;padding:6px 12px;border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.size{min-width:120px;min-height:48px;padding:6px 12px;border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 .size b{font-size:17px}.size span{font-size:13px;color:var(--mute)}
 .size.main-s{border-color:var(--ink);background:var(--card)}
 .feat{list-style:none;padding:0;margin:20px 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -196,17 +196,17 @@ const WA = "573104994833";
 const P = [
   {id:"velez",brand:"Vélez · Hecho en Colombia",name:"Vélez Urban",sub:"Cuero + gamuza",price:"120.000",
    desc:"Tenis casual en cuero y gamuza negra con costuras visibles, suela gruesa acanalada y forro interior azul. El clásico colombiano en versión urbana.",
-   sizes:[["42","COL"],["43","EUR"],["10","US"],["27,3","cm"]],
+   sizes:[["42","Talla colombiana"]],
    feat:[["Cuero + gamuza","Capellada combinada, negro total"],["Plantilla acolchada","Textura de celdas para amortiguar"],["Suela Vélez","Caucho acanalado de buen agarre"],["Origen","Hecho en Colombia"]],
    img:["velez-1","velez-2","velez-3","velez-4"],cap:["Perfil exterior","Perfil interior","Suela Vélez","Interior y etiqueta"]},
   {id:"unser",brand:"Unser",name:"Unser Café",sub:"Cuero café",price:"120.000",
    desc:"Tenis minimalista en cuero café de acabado suave, cordones a tono, detalle rojo en el talón y suela oscura. Combina con jean, chino o algo más formal.",
-   sizes:[["42","COL"]],
+   sizes:[["42","Talla colombiana"]],
    feat:[["Cuero café","Acabado suave, estilo minimal"],["Forro en cuero","Interior claro y cómodo"],["Suela acanalada","Ligera y flexible"],["Versátil","Casual o semi-formal"]],
    img:["unser-1","unser-2","unser-3"],cap:["Perfil","Vista superior","Suela"]},
   {id:"puma",brand:"Puma",name:"Puma Softride",sub:"Malla verde salvia",price:"120.000",
    desc:"Tenis deportivo en malla transpirable verde salvia con franja oscura, mediasuela blanca y talón translúcido. Plantilla SoftFoam+ para caminar o entrenar todo el día.",
-   sizes:[["10.5","US"]],
+   sizes:[["10.5","Talla US"]],
    feat:[["Malla transpirable","Ligera y fresca"],["SoftFoam+","Plantilla de espuma suave"],["Mediasuela blanca","Con talón translúcido"],["Para todo el día","Gym, calle o caminar"]],
    img:["puma-1","puma-2","puma-3"],cap:["Perfil exterior","Perfil interior","Vista superior"]}
 ];
@@ -249,10 +249,10 @@ document.getElementById('prods').innerHTML=P.map((p,pi)=>`
     <h2 class="disp">${p.name}</h2>
     <div class="price">$${p.price}<small>COP</small></div>
     <p class="d">${p.desc}</p>
-    <div class="lbl">Talla disponible (par único)</div>
-    <div class="sizes">${p.sizes.map((s,k)=>`<div class="size ${k?'':'main-s'}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+    <div class="lbl">Par único · solo esta talla</div>
+    <div class="sizes"><div class="size main-s"><b>${p.sizes[0][0]}</b><span>${p.sizes[0][1]}</span></div></div>
     <ul class="feat">${p.feat.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ul>
-    <div class="ctas"><a class="btn wa" href="${wa(`Hola! Me interesan los ${p.name} talla ${p.sizes[0][0]} ${p.sizes[0][1]} por $${p.price}. ¿Siguen disponibles?`)}" target="_blank" rel="noopener">Lo quiero · WhatsApp</a><button class="btn ghost zbtn">Ver detalles de cerca</button></div>
+    <div class="ctas"><a class="btn wa" href="${wa(`Hola! Me interesan los ${p.name} talla ${p.sizes[0][0]} (${p.sizes[0][1].toLowerCase()}) por $${p.price}. ¿Siguen disponibles?`)}" target="_blank" rel="noopener">Lo quiero · WhatsApp</a><button class="btn ghost zbtn">Ver detalles de cerca</button></div>
   </div>
 </article>`).join('');
 
